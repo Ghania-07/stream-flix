@@ -2,45 +2,124 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stream Flix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0d">
+    <meta name="description" content="Discover your next favorite movie on StreamFlix.">
+    <title>StreamFlix — Movies &amp; Shows</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <header class="hero">
-        <nav class="navbar">
-            <h2 class="logo">Stream Flix</h2>
-            <button class="btn-signin">Sign In</button>
-        </nav>
-
-        <!-- Hero Banner Content -->
-        <div class="hero-content">
-            <h1>Unlimited movies, TV shows, and more</h1>
-            <p>Watch anywhere. Cancel anytime.</p>
-            <div class="email-form">
-                <input type="email" placeholder="Email address">
-                <button class="btn-start">Get Started &gt;</button>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="logo" href="#home" aria-label="StreamFlix home">STREAM<span>FLIX</span></a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#movies">Movies</a>
+                <a href="#sci-fi-adventure">Adventure</a>
+                <a href="#trending">Trending</a>
+                <a href="#my-list">My List</a>
             </div>
-        </div>
+            <div class="nav-actions">
+                <label class="search-box">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input id="movie-search" type="search" placeholder="Search titles..." autocomplete="off" aria-label="Search movies and shows">
+                </label>
+                <button class="sign-in-button" id="sign-in-open" type="button">Sign In</button>
+            </div>
+        </nav>
     </header>
 
-    <!-- Movie Rows Section -->
-    <main class="movies-section">
-        <h2>Trending Now</h2>
-        <div class="movie-row">
-            <!-- Replace src with your own poster images -->
-            <img src="images/poster1.jpg" alt="Movie 1">
-            <img src="images/poster2.jpg" alt="Movie 2">
-            <img src="images/poster3.jpg" alt="Movie 3">
-            <img src="images/poster4.jpg" alt="Movie 4">
-            <img src="images/poster5.jpg" alt="Movie 5">
+    <main>
+        <section class="hero" id="home" aria-label="Featured movie">
+            <div class="hero-content">
+                <p class="eyebrow"><span class="eyebrow-mark"></span> FEATURED BLOCKBUSTER</p>
+                <h1 id="hero-title">Loading your next favorite...</h1>
+                <div class="hero-meta" id="hero-meta"></div>
+                <p class="hero-description" id="hero-description"></p>
+                <div class="hero-buttons">
+                    <button class="button button-light" id="hero-play" type="button"><span aria-hidden="true">▶</span> Play</button>
+                    <button class="button button-glass" id="hero-info" type="button"><span aria-hidden="true">ⓘ</span> More Info</button>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#movies" aria-label="Browse movies"><span></span> EXPLORE</a>
+        </section>
+
+        <div class="catalog">
+            <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+            <section class="movie-section" id="trending">
+                <div class="section-heading">
+                    <div><p class="section-kicker">WHAT EVERYONE'S WATCHING</p><h2>Trending Now <span>↗</span></h2></div>
+                    <span class="section-note">Updated today</span>
+                </div>
+                <div class="movie-row" id="row-trending" aria-label="Trending Now"></div>
+            </section>
+            <section class="movie-section" id="movies">
+                <div class="section-heading">
+                    <div><p class="section-kicker">ALL-TIME ACTION FAVORITES</p><h2>Blockbuster Action</h2></div>
+                </div>
+                <div class="movie-row" id="row-blockbuster" aria-label="Blockbuster Action"></div>
+            </section>
+            <section class="movie-section" id="sci-fi-adventure">
+                <div class="section-heading">
+                    <div><p class="section-kicker">OTHER WORLDS. EPIC JOURNEYS.</p><h2>Sci-Fi &amp; Adventure</h2></div>
+                </div>
+                <div class="movie-row" id="row-scifi" aria-label="Sci-Fi and Adventure"></div>
+            </section>
+            <section class="movie-section" id="top-rated-thrillers">
+                <div class="section-heading">
+                    <div><p class="section-kicker">EDGE-OF-YOUR-SEAT FAVORITES</p><h2>Top Rated Thrillers</h2></div>
+                </div>
+                <div class="movie-row" id="row-thrillers" aria-label="Top Rated Thrillers"></div>
+            </section>
+            <section class="movie-section my-list-section" id="my-list">
+                <div class="section-heading">
+                    <div><p class="section-kicker">SAVED FOR A GOOD NIGHT IN</p><h2>My List</h2></div>
+                    <span class="section-note" id="list-count">0 titles</span>
+                </div>
+                <div class="movie-row" id="row-list" aria-label="My List"></div>
+                <p class="empty-list" id="empty-list">Your list is waiting. Add a movie you love to keep it close.</p>
+            </section>
+            <p class="no-results" id="no-results" hidden>No titles found. Try another search.</p>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>Questions? Contact us.</p>
+    <footer class="site-footer">
+        <a class="logo footer-logo" href="#home">STREAM<span>FLIX</span></a>
+        <p>Stories worth staying in for.</p>
+        <span>Demo experience · Local poster images</span>
     </footer>
+
+    <dialog class="detail-dialog" id="movie-dialog" aria-labelledby="dialog-title">
+        <button class="dialog-close" type="button" aria-label="Close movie details">×</button>
+        <div class="dialog-art" id="dialog-art">
+            <div class="preview-player">
+                <button class="preview-play" id="preview-play" type="button" aria-label="Play trailer preview">▶</button>
+                <span class="preview-caption" id="preview-caption">TRAILER PREVIEW</span>
+                <span class="preview-progress"><span></span></span>
+            </div>
+        </div>
+        <div class="dialog-content">
+            <p class="section-kicker">STREAMFLIX SPOTLIGHT</p>
+            <h2 id="dialog-title"></h2>
+            <div class="dialog-meta" id="dialog-meta"></div>
+            <p class="dialog-description" id="dialog-description"></p>
+            <p class="dialog-genres" id="dialog-genres"></p>
+            <button class="button button-red" id="list-toggle" type="button">＋ Add to My List</button>
+        </div>
+    </dialog>
+
+    <dialog class="sign-in-dialog" id="sign-in-dialog" aria-labelledby="sign-in-title">
+        <button class="dialog-close" type="button" aria-label="Close sign in">×</button>
+        <p class="section-kicker">WELCOME BACK</p>
+        <h2 id="sign-in-title">Sign in to StreamFlix</h2>
+        <p class="sign-in-copy">This demo sign-in is just for show — no account is needed.</p>
+        <form id="sign-in-form">
+            <label for="sign-in-email">Email address</label>
+            <input id="sign-in-email" type="email" placeholder="you@example.com" required>
+            <button class="button button-red" type="submit">Continue</button>
+        </form>
+        <p class="sign-in-feedback" id="sign-in-feedback" role="status" aria-live="polite"></p>
+    </dialog>
 </body>
 </html>
