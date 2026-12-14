@@ -12,7 +12,7 @@ const movies = [
         categories: ["Trending Now", "Blockbuster Action", "Sci-Fi & Adventure"],
         description: "After Thanos wipes out half of all life, the surviving Avengers risk one last mission through time to recover the Infinity Stones, bring everyone back, and face the Mad Titan again.",
         poster: "images/Avengers_ Endgame (2019) 1440 x 2880 wallpaper.jpg",
-        trailer: "https://googleapis.com"
+        trailer: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
     },
     {
         id: "spider-man-no-way-home",
