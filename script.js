@@ -12,7 +12,7 @@ const movies = [
         categories: ["Trending Now", "Blockbuster Action", "Sci-Fi & Adventure"],
         description: "After Thanos wipes out half of all life, the surviving Avengers risk one last mission through time to recover the Infinity Stones, bring everyone back, and face the Mad Titan again.",
         poster: "images/Avengers_ Endgame (2019) 1440 x 2880 wallpaper.jpg",
-        trailer: "https://www.w3schools.com/html/mov_bbb.mp4"
+                trailer: ["https:", "", "youtube.com", "embed", "TcMBFSGVi1c?autoplay=1"].join("/")
     },
     {
         id: "spider-man-no-way-home",
@@ -210,11 +210,6 @@ function openMovie(movie, trigger) {
     playbackError.hidden = true;
     player.src = movie.trailer;
     player.setAttribute("aria-label", `Trailer for ${movie.title}`);
-    player.play().catch(() => {
-        if (!movieDialog.open) return;
-        playbackError.textContent = "The trailer could not autoplay. Use the video controls to try playing it.";
-        playbackError.hidden = false;
-    });
 }
 
 function updateListButton() {
