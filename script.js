@@ -11,7 +11,8 @@ const movies = [
         genres: ["Action", "Sci-Fi", "Adventure"],
         categories: ["Trending Now", "Blockbuster Action", "Sci-Fi & Adventure"],
         description: "After Thanos wipes out half of all life, the surviving Avengers risk one last mission through time to recover the Infinity Stones, bring everyone back, and face the Mad Titan again.",
-        poster: "images/Avengers_ Endgame (2019) 1440 x 2880 wallpaper.jpg"
+        poster: "images/Avengers_ Endgame (2019) 1440 x 2880 wallpaper.jpg",
+        trailer: "https://googleapis.com"
     },
     {
         id: "spider-man-no-way-home",
@@ -23,7 +24,8 @@ const movies = [
         genres: ["Action", "Sci-Fi", "Adventure"],
         categories: ["Trending Now", "Blockbuster Action", "Sci-Fi & Adventure"],
         description: "With his identity exposed, Peter Parker asks Doctor Strange to make the world forget he is Spider-Man. When the spell fractures reality, visitors from other universes arrive—and Peter must protect them all.",
-        poster: "images/Spider-Man_ No Way Home (2021) – Epic Marvel Superhero Movie _ Must-Watch Action Adventure.jpg"
+        poster: "images/Spider-Man_ No Way Home (2021) – Epic Marvel Superhero Movie _ Must-Watch Action Adventure.jpg",
+        trailer: "https://googleapis.com"
     },
     {
         id: "john-wick-chapter-4",
@@ -35,7 +37,8 @@ const movies = [
         genres: ["Action", "Crime", "Thriller"],
         categories: ["Trending Now", "Blockbuster Action", "Top Rated Thrillers"],
         description: "With the High Table closing in, John Wick fights his way through a global network of assassins, seeking a path to freedom in a final showdown with the Marquis de Gramont.",
-        poster: "images/John Wick 4 pelicula 2023 hd.jpg"
+        poster: "images/John Wick 4 pelicula 2023 hd.jpg",
+        trailer: "https://googleapis.com"
     },
     {
         id: "dune-part-two",
@@ -47,7 +50,8 @@ const movies = [
         genres: ["Sci-Fi", "Adventure", "Drama"],
         categories: ["Trending Now", "Sci-Fi & Adventure"],
         description: "Paul Atreides joins Chani and the Fremen on Arrakis, seeking justice against the Harkonnens while confronting a destiny that could reshape the entire galaxy.",
-        poster: "images/Dune_ Part Two.jpg"
+        poster: "images/Dune_ Part Two.jpg",
+        trailer: "https://googleapis.com"
     },
     {
         id: "the-dark-knight",
@@ -59,7 +63,8 @@ const movies = [
         genres: ["Action", "Crime", "Thriller"],
         categories: ["Trending Now", "Blockbuster Action", "Top Rated Thrillers"],
         description: "Batman, Lieutenant Gordon, and Harvey Dent take on Gotham's criminal underworld—until the Joker unleashes a campaign of chaos that tests the city's courage and its heroes.",
-        poster: "images/Batman The Dark Knight Posters.jpg"
+        poster: "images/Batman The Dark Knight Posters.jpg",
+        trailer: "https://googleapis.com"
     },
     {
         id: "inception",
@@ -71,7 +76,8 @@ const movies = [
         genres: ["Sci-Fi", "Action", "Thriller"],
         categories: ["Trending Now", "Sci-Fi & Adventure", "Top Rated Thrillers"],
         description: "A skilled thief who steals secrets from people's dreams is offered a chance to return home—if he can lead a team into a target's subconscious and plant an idea instead.",
-        poster: "images/Inception (2010).jpg"
+        poster: "images/Inception (2010).jpg",
+        trailer: "https://googleapis.com"
     },
     {
         id: "interstellar",
@@ -83,7 +89,8 @@ const movies = [
         genres: ["Sci-Fi", "Adventure", "Drama"],
         categories: ["Trending Now", "Sci-Fi & Adventure", "Top Rated Thrillers"],
         description: "As Earth becomes increasingly uninhabitable, pilot Cooper joins a mission through a distant wormhole to search for a new home for humanity—leaving his children behind.",
-        poster: "images/Interstellar.jpg"
+        poster: "images/Interstellar.jpg",
+        trailer: "https://googleapis.com"
     },
     {
         id: "top-gun-maverick",
@@ -95,7 +102,8 @@ const movies = [
         genres: ["Action", "Drama"],
         categories: ["Trending Now", "Blockbuster Action"],
         description: "After decades as a daring naval aviator, Maverick returns to train an elite team of Top Gun graduates for a dangerous mission—and comes face-to-face with his past.",
-        poster: "images/Top Gun _ Maverick.jpg"
+        poster: "images/Top Gun _ Maverick.jpg",
+        trailer: "https://googleapis.com"
     }
 ];
 
@@ -195,13 +203,18 @@ function openMovie(movie, trigger) {
         <span class="quality-badge">HD</span>`;
     document.getElementById("dialog-description").textContent = movie.description;
     document.getElementById("dialog-genres").innerHTML = `<strong>Genres:</strong> ${movie.genres.map(escapeHTML).join(" · ")}`;
-    document.getElementById("dialog-art").style.backgroundImage = `url("${movie.poster}")`;
     updateListButton();
-    const player = document.querySelector(".preview-player");
-    player.classList.remove("is-playing");
-    document.getElementById("preview-caption").textContent = "TRAILER PREVIEW";
-    document.getElementById("preview-play").setAttribute("aria-label", `Play ${movie.title} trailer preview`);
     movieDialog.showModal();
+    const player = document.getElementById("trailer-player");
+    const playbackError = document.getElementById("trailer-error");
+    playbackError.hidden = true;
+    player.src = movie.trailer;
+    player.setAttribute("aria-label", `Trailer for ${movie.title}`);
+    player.play().catch(() => {
+        if (!movieDialog.open) return;
+        playbackError.textContent = "The trailer could not autoplay. Use the video controls to try playing it.";
+        playbackError.hidden = false;
+    });
 }
 
 function updateListButton() {
@@ -246,6 +259,11 @@ movieDialog.addEventListener("click", (event) => {
     if (event.target === movieDialog) movieDialog.close();
 });
 movieDialog.addEventListener("close", () => {
+    const player = document.getElementById("trailer-player");
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    document.getElementById("trailer-error").hidden = true;
     if (activeCard && activeCard.isConnected) activeCard.focus();
 });
 
@@ -260,10 +278,11 @@ document.getElementById("list-toggle").addEventListener("click", () => {
     renderCatalog();
 });
 
-document.getElementById("preview-play").addEventListener("click", () => {
-    const player = document.querySelector(".preview-player");
-    const isPlaying = player.classList.toggle("is-playing");
-    document.getElementById("preview-caption").textContent = isPlaying ? "PREVIEW PLAYING · DEMO" : "TRAILER PREVIEW";
+document.getElementById("trailer-player").addEventListener("error", () => {
+    if (!movieDialog.open) return;
+    const playbackError = document.getElementById("trailer-error");
+    playbackError.textContent = "Trailer unavailable: the configured URL does not point to a playable video file.";
+    playbackError.hidden = false;
 });
 
 const signInDialog = document.getElementById("sign-in-dialog");

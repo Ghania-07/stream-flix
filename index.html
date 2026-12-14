@@ -91,14 +91,11 @@
     </footer>
 
     <dialog class="detail-dialog" id="movie-dialog" aria-labelledby="dialog-title">
-        <button class="dialog-close" type="button" aria-label="Close movie details">×</button>
-        <div class="dialog-art" id="dialog-art">
-            <div class="preview-player">
-                <button class="preview-play" id="preview-play" type="button" aria-label="Play trailer preview">▶</button>
-                <span class="preview-caption" id="preview-caption">TRAILER PREVIEW</span>
-                <span class="preview-progress"><span></span></span>
-            </div>
+        <button class="dialog-close trailer-close" type="button" aria-label="Close trailer">Close</button>
+        <div class="trailer-stage">
+            <video id="trailer-player" controls autoplay muted playsinline preload="auto"></video>
         </div>
+        <p class="trailer-error" id="trailer-error" role="status" aria-live="polite" hidden></p>
         <div class="dialog-content">
             <p class="section-kicker">STREAMFLIX SPOTLIGHT</p>
             <h2 id="dialog-title"></h2>

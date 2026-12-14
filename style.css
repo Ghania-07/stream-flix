@@ -260,15 +260,10 @@ dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
 .detail-dialog { position: relative; }
 .dialog-close { position: absolute; z-index: 2; top: 13px; right: 14px; width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(0,0,0,.55); color: white; font-size: 1.45rem; line-height: 1; cursor: pointer; }
 .dialog-close:hover { background: var(--red); }
-.dialog-art { min-height: 290px; position: relative; display: flex; align-items: center; justify-content: center; background-position: center 38%; background-size: cover; }
-.dialog-art::before { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, #121318 0%, rgba(18,19,24,.08) 80%), rgba(0,0,0,.2); }
-.preview-player { position: relative; width: 100%; min-height: 290px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-.preview-play { width: 56px; height: 56px; display: grid; place-items: center; padding-left: 4px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.16); color: white; cursor: pointer; backdrop-filter: blur(5px); }
-.preview-play:hover { background: var(--red); }
-.preview-caption { color: white; font-size: .58rem; font-weight: 700; letter-spacing: .16em; text-shadow: 0 1px 5px #000; }
-.preview-progress { position: absolute; right: 22px; bottom: 16px; left: 22px; height: 3px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.4); }
-.preview-progress span { width: 0; height: 100%; display: block; background: var(--red); transition: width 1.5s linear; }
-.preview-player.is-playing .preview-progress span { width: 68%; }
+.trailer-close { width: auto; padding: 0 12px; border-radius: 5px; font-size: .8rem; font-weight: 600; }
+.trailer-stage { min-height: 290px; display: grid; place-items: center; overflow: hidden; background: #050506; }
+.trailer-stage video { width: 100%; max-height: min(60vh, 480px); aspect-ratio: 16 / 9; background: #050506; object-fit: contain; }
+.trailer-error { margin: 0; padding: 10px 20px; background: #1b1012; color: #ffb8bf; font-size: .82rem; }
 .dialog-content { padding: 0 28px 28px; }
 .dialog-content h2, .sign-in-dialog h2 { margin: 0 0 12px; font-family: "Manrope", sans-serif; font-size: 1.9rem; letter-spacing: -.05em; }
 .dialog-description { margin: 18px 0 14px; color: #c8c9ce; font-size: .89rem; line-height: 1.7; }
@@ -319,7 +314,8 @@ dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
     .movie-section { margin: 30px 0 39px; }
     .movie-row { grid-auto-columns: minmax(138px, 39vw); gap: 11px; }
     .section-note { font-size: .62rem; }
-    .dialog-art, .preview-player { min-height: 220px; }
+    .trailer-stage { min-height: 220px; }
+    .trailer-stage video { max-height: 40vh; }
     .dialog-content { padding: 0 21px 23px; }
     .site-footer { justify-content: flex-start; }
     .site-footer span { width: 100%; }
